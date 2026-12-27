@@ -1,12 +1,12 @@
-# Habitly – Build Better Days 🌿
+﻿# Habitly â€“ Build Better Days ðŸŒ¿
 
 Habitly is a simple and interactive habit tracker designed to help users build consistent daily routines, track progress, and stay motivated.
 
-## 🌐 Live Demo
+## ðŸŒ Live Demo
 
 [Visit Habitly](https://anithareddy-design.github.io/habitly-week1-/)
 
-## ✨ Features
+## âœ¨ Features
 
 - Add, complete, and delete daily habits.
 - Track individual habit streaks.
@@ -22,7 +22,7 @@ Habitly is a simple and interactive habit tracker designed to help users build c
 - Smooth animations with reduced-motion accessibility support.
 - Responsive layout for mobile and desktop screens.
 
-## 🛠️ Technologies Used
+## ðŸ› ï¸ Technologies Used
 
 - HTML5
 - CSS3
@@ -30,7 +30,7 @@ Habitly is a simple and interactive habit tracker designed to help users build c
 - LocalStorage API
 - DummyJSON Quotes API
 
-## 🚀 Getting Started
+## ðŸš€ Getting Started
 
 1. Clone this repository:
 
@@ -41,20 +41,23 @@ Habitly is a simple and interactive habit tracker designed to help users build c
 
 No additional installation is required.
 
-## 📱 Responsive Design
+## ðŸ“± Responsive Design
 
 Habitly is designed to work across desktop and mobile screen sizes.
 
-## 🎯 Project Goal
+## ðŸŽ¯ Project Goal
 
 The goal of Habitly is to make daily habit tracking simple, engaging, and motivating while helping users build better routines.
 
-## 👩‍💻 Developed By
+## ðŸ‘©â€ðŸ’» Developed By
 
 **Anitha Reddy Yerredla**
 
-Frontend Development Internship Project – CodGen
+Frontend Development Internship Project â€“ CodGen
 
-## 📌 Repository
+## ðŸ“Œ Repository
 
 [GitHub Repository](https://github.com/Anithareddy-design/habitly-week1-)
+## Project Screenshot
+
+![Habitly Dashboard](screenshot.png)
