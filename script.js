@@ -265,8 +265,8 @@ function updateSummary() {
         const degrees = percentage * 3.6;
         progressRing.style.background = `
             conic-gradient(
-                #70283f 0deg ${degrees}deg,
-                #eee5e2 ${degrees}deg 360deg
+                var(--burgundy) 0deg ${degrees}deg,
+                var(--line) ${degrees}deg 360deg
             )
         `;
     }
@@ -798,10 +798,21 @@ function renderWeeklyChart() {
             : "Weekly completion percentages for the last seven days."
     );
 
+    const weeklyAverage = calculateWeeklyRate();
+    const averageElement = document.getElementById("weekly-chart-average");
+    const summaryElement = document.getElementById("weekly-chart-summary");
+
+    if (averageElement) averageElement.textContent = weeklyAverage + "%";
+    if (summaryElement) {
+        summaryElement.textContent = habits.length === 0
+            ? "Add a habit to start tracking your weekly progress."
+            : `You've completed ${weeklyAverage}% of your habit opportunities over the last 7 days.`;
+    }
+
     // Support a separate chart title/value element if present in the HTML.
     setTextForFirstExisting(
         ["#this-week-rate", "#weekly-chart-rate", "[data-stat='this-week']"],
-        calculateWeeklyRate() + "%"
+        weeklyAverage + "%"
     );
 }
 
@@ -1028,7 +1039,7 @@ function updateFocusTimer() {
 
     if (circle) {
         circle.style.background =
-            `conic-gradient(#70283f ${progress}deg, #eee5e2 ${progress}deg 360deg)`;
+            `conic-gradient(var(--burgundy) ${progress}deg, var(--line) ${progress}deg 360deg)`;
     }
 }
 
@@ -1136,3 +1147,95 @@ document.getElementById("break-mode")
     ?.addEventListener("click", () => selectFocusTimerMode("break"));
 
 updateFocusTimer();
+
+// =====================================
+// HABITLY — WEEK 4: THEME PREFERENCE
+// =====================================
+
+const THEME_STORAGE_KEY = "habitlyTheme";
+const themeToggle = document.getElementById("theme-toggle");
+const systemThemePreference = window.matchMedia
+    ? window.matchMedia("(prefers-color-scheme: dark)")
+    : null;
+
+function getSavedTheme() {
+    try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        return savedTheme === "light" || savedTheme === "dark"
+            ? savedTheme
+            : null;
+    } catch (error) {
+        console.warn("Could not read the saved theme preference:", error);
+        return null;
+    }
+}
+
+function getPreferredTheme() {
+    return getSavedTheme() || (
+        systemThemePreference && systemThemePreference.matches
+            ? "dark"
+            : "light"
+    );
+}
+
+function applyTheme(theme) {
+    const safeTheme = theme === "dark" ? "dark" : "light";
+    const isDark = safeTheme === "dark";
+
+    document.documentElement.setAttribute("data-theme", safeTheme);
+
+    if (themeToggle) {
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute(
+            "aria-label",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+        themeToggle.setAttribute(
+            "title",
+            isDark ? "Switch to light mode" : "Switch to dark mode"
+        );
+
+        const icon = themeToggle.querySelector(".theme-toggle-icon");
+        const label = themeToggle.querySelector(".theme-toggle-label");
+
+        if (icon) icon.textContent = isDark ? "☀" : "☾";
+        if (label) label.textContent = isDark ? "Light mode" : "Dark mode";
+    }
+}
+
+function saveThemePreference(theme) {
+    try {
+        localStorage.setItem(THEME_STORAGE_KEY, theme);
+    } catch (error) {
+        console.warn("Could not save the theme preference:", error);
+    }
+}
+
+function toggleTheme() {
+    const currentTheme = document.documentElement.getAttribute("data-theme");
+    const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+    applyTheme(nextTheme);
+    saveThemePreference(nextTheme);
+}
+
+// First visit follows the operating system. A saved choice takes priority.
+applyTheme(getPreferredTheme());
+
+themeToggle?.addEventListener("click", toggleTheme);
+
+// Follow system changes only while the user has not saved a preference.
+if (systemThemePreference) {
+    const handleSystemThemeChange = event => {
+        if (getSavedTheme()) return;
+        applyTheme(event.matches ? "dark" : "light");
+    };
+
+    if (typeof systemThemePreference.addEventListener === "function") {
+        systemThemePreference.addEventListener("change", handleSystemThemeChange);
+    } else if (typeof systemThemePreference.addListener === "function") {
+        // Compatibility with older browsers.
+        systemThemePreference.addListener(handleSystemThemeChange);
+    }
+}
+

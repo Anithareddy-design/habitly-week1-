@@ -5,9 +5,39 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description" content="Habitly — a thoughtful space to build better daily habits.">
-    <meta name="theme-color" content="#f7f4f2">
+    <meta name="theme-color" content="#f7f4f2" id="theme-color-meta">
 
     <title>Habitly — Build Better Days</title>
+
+    <!-- Apply the saved/system theme before the page is painted. -->
+    <script>
+        (function () {
+            const THEME_KEY = "habitlyTheme";
+            let theme = "light";
+
+            try {
+                const savedTheme = localStorage.getItem(THEME_KEY);
+
+                if (savedTheme === "light" || savedTheme === "dark") {
+                    theme = savedTheme;
+                } else if (
+                    window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: dark)").matches
+                ) {
+                    theme = "dark";
+                }
+            } catch (error) {
+                if (
+                    window.matchMedia &&
+                    window.matchMedia("(prefers-color-scheme: dark)").matches
+                ) {
+                    theme = "dark";
+                }
+            }
+
+            document.documentElement.dataset.theme = theme;
+        })();
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,6 +48,8 @@
 </head>
 
 <body>
+
+<a class="skip-link" href="#main-content">Skip to main content</a>
 
 <div class="app-shell">
 
@@ -36,44 +68,44 @@
         <nav class="navigation" aria-label="Main navigation">
 
             <a class="nav-item active" href="#overview">
-                <span class="nav-glyph">⌂</span>
+                <span class="nav-glyph" aria-hidden="true">⌂</span>
                 Overview
                 <span class="nav-indicator"></span>
             </a>
 
             <a class="nav-item" href="#habits">
-                <span class="nav-glyph">▦</span>
+                <span class="nav-glyph" aria-hidden="true">▦</span>
                 My habits
             </a>
 
             <a class="nav-item" href="#weekly-insights">
-                <span class="nav-glyph">▥</span>
+                <span class="nav-glyph" aria-hidden="true">▥</span>
                 Weekly insights
             </a>
 
             <a class="nav-item" href="#week">
-                <span class="nav-glyph">◷</span>
+                <span class="nav-glyph" aria-hidden="true">◷</span>
                 Weekly rhythm
             </a>
 
             <a class="nav-item" href="#achievements">
-                <span class="nav-glyph">🏆</span>
+                <span class="nav-glyph" aria-hidden="true">🏆</span>
                 Achievements
             </a>
 
             <a class="nav-item" href="#activity">
-                <span class="nav-glyph">▦</span>
+                <span class="nav-glyph" aria-hidden="true">▦</span>
                 Monthly activity
             </a>
 
             <!-- NEW FOCUS TIMER NAVIGATION -->
             <a class="nav-item" href="#focus">
-                <span class="nav-glyph">◷</span>
+                <span class="nav-glyph" aria-hidden="true">◷</span>
                 Focus Timer
             </a>
 
             <a class="nav-item" href="#guide">
-                <span class="nav-glyph">✧</span>
+                <span class="nav-glyph" aria-hidden="true">✧</span>
                 How it works
             </a>
 
@@ -103,7 +135,8 @@
 
 
     <!-- MAIN CONTENT -->
-    <main class="main" id="top">
+    <main class="main" id="top" tabindex="-1">
+            <span id="main-content" class="main-content-anchor" tabindex="-1"></span>
 
         <!-- TOP BAR -->
         <header class="topbar">
@@ -115,6 +148,18 @@
             </div>
 
             <div class="top-actions">
+
+                <button
+                    type="button"
+                    class="theme-toggle"
+                    id="theme-toggle"
+                    aria-label="Switch to dark mode"
+                    aria-pressed="false"
+                    title="Switch theme"
+                >
+                    <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+                    <span class="theme-toggle-label">Dark mode</span>
+                </button>
 
                 <a class="date-chip" href="#week">
                     <span>▣</span>
@@ -327,6 +372,7 @@
                     <input
                         type="text"
                         id="habit-name"
+                        aria-label="New habit name"
                         placeholder="Enter a new habit..."
                         maxlength="50"
                     >
